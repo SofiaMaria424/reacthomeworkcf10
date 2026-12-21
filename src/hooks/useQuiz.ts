@@ -13,7 +13,7 @@ export const useQuiz = () => {
         document.title = finished ? `Σκορ: ${score}` : `Ερώτηση ${index + 1}`;
     }, [index, score, finished]);
 
-    // περιμένει 1 δευτερόλεπτο και πάει στην επόμενη ερώτηση
+
     useEffect(() => {
         if (selected === null) return;
 
@@ -26,7 +26,7 @@ export const useQuiz = () => {
     }, [selected]);
 
     const answer = (option: string) => {
-        if (selected !== null) return; // αγνοεί δεύτερο κλικ
+        if (selected !== null) return;
         setSelected(option);
         if (option === questions[index].answer) setScore(score + 1);
     };
