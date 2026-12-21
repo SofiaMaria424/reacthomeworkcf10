@@ -37,5 +37,5 @@ export const useQuiz = () => {
         setSelected(null);
     };
 
-    return { current: questions[index], score, total: questions.length, finished, selected, isCorrect, answer, reset };
+    return { index, current: questions[index], score, total: questions.length, finished, selected, isCorrect, answer, reset };
 };

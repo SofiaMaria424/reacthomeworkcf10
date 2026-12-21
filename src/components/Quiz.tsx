@@ -1,7 +1,8 @@
 import { useQuiz } from "../hooks/useQuiz.ts";
+import ProgressBar from "./ProgressBar.tsx";
 
 const Quiz = () => {
-    const { current, score, total, finished, selected, isCorrect, answer, reset } = useQuiz();
+    const { index, current, score, total, finished, selected, isCorrect, answer, reset } = useQuiz();
 
     if (finished) {
         return (
@@ -16,6 +17,7 @@ const Quiz = () => {
 
     return (
         <div className="max-w-md mx-auto flex flex-col gap-3">
+            <ProgressBar completed={selected !== null ? index + 1 : index} total={total} />
             <h2 className="text-lg font-semibold">{current.question}</h2>
 
             {current.options.map((option) => (
